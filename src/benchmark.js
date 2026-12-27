@@ -1,4 +1,4 @@
-import benchmarks from '../assets/benchmark/series.js?v=full3';
+import benchmarks from '../assets/benchmark/series.js?v=dw16-080';
 
 const asset = (name) => new URL('../assets/benchmark/' + name, import.meta.url).href;
 const planners = [
