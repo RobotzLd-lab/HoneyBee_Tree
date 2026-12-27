@@ -7,12 +7,8 @@ sheet.src=new URL('../assets/foraging/foraging-purple.png',import.meta.url);
 const video=get('video'), toggle=get('.bio-toggle'), tooltip=get('.bio-tip');
 const pathStart=27.3, pathEnd=29.5;
 let clipFailed=false;
-function setClipRate(){
-  if(Number.isFinite(video.duration)&&video.duration>0)
-    video.playbackRate=video.duration/(pathEnd-pathStart);
-}
-video.addEventListener('loadedmetadata',setClipRate);
-setClipRate();
+video.defaultPlaybackRate=2;
+video.playbackRate=2;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const mobile=matchMedia('(max-width:760px)');
 const en=[
