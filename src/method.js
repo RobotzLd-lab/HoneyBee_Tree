@@ -54,7 +54,8 @@ function codeHTML(line,zh) {
     [' and ',' 且 '],['else if','否则若'],['if ','若 '],['while ','当 '],['for each ','遍历 '],['else:','否则：'],['return ','返回 '],['break','跳出'],['continue','继续']
   ];
   if(zh)for(const [en,cn] of clauses)line=line.replace(en,cn);
-  return escapeCode(line).replace(/([A-Z][A-Za-z]+)(?=\()/g,'<b>$1</b>');
+  const keywords=zh ? /否则若|否则|若|当|遍历|返回|跳出|继续/g : /\b(?:else if|else|if|while|for each|return|break|continue)\b/g;
+  return escapeCode(line).replace(keywords,'<b>$&</b>');
 }
 
 function currentListing(stage,phase){
