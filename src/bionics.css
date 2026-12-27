@@ -21,13 +21,14 @@
   max-width:100%;
   margin-inline:auto;
 }
-.hero-schools svg{
+.hero-schools img{
   flex:none;
-  height:clamp(30px,min(10vw,5.5svh),52px);
+  display:block;
+  height:clamp(36px,min(12.5vw,7.4svh),68px);
   width:auto;
-  overflow:hidden;
-  mix-blend-mode:multiply;
 }
+.hero-schools .school-tum{height:clamp(24px,min(8.4vw,5svh),46px)}
+.hero-schools .school-hust{height:clamp(31px,min(10.75vw,6.4svh),59px)}
 .hero-schools::before,.hero-schools::after{
   content:"";
   width:min(5vw,80px);
