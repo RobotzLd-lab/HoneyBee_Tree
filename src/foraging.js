@@ -5,7 +5,14 @@ const canvas=get('canvas'), ctx=canvas.getContext('2d');
 const sheet=new Image();
 sheet.src=new URL('../assets/foraging/foraging-purple.png',import.meta.url);
 const video=get('video'), toggle=get('.bio-toggle'), tooltip=get('.bio-tip');
+const pathStart=27.3, pathEnd=29.5;
 let clipFailed=false;
+function setClipRate(){
+  if(Number.isFinite(video.duration)&&video.duration>0)
+    video.playbackRate=video.duration/(pathEnd-pathStart);
+}
+video.addEventListener('loadedmetadata',setClipRate);
+setClipRate();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const mobile=matchMedia('(max-width:760px)');
 const en=[
@@ -133,7 +140,7 @@ function draw(){
     [trunk[2],[W*.278,H*.21],13.36,13.75]
   ];
   const tree=ramp(12.35,12.75)*(1-ramp(16.1,16.55));
-  const plan=ramp(25.7,27.6), bloom=ramp(4.2,5.7), faded=ramp(23,24.6), found=ramp(24.6,25.9);
+  const plan=ramp(25.7,pathStart), bloom=ramp(4.2,5.7), faded=ramp(23,24.6), found=ramp(24.6,25.9);
   const settle=ramp(15.5,16.2), checked=ramp(13.85,14.9);
   const regions=[A,N,B,C],alpha=[1,bloom,1-plan,found],tones=[green,purple,orange,green];
   const quality=[time>=17?tr('Previous center','原中心'):tr('Current center','当前中心'),settle?tr('Higher mean reward','平均奖励更高'):tr('Candidate center','候选中心'),
@@ -162,7 +169,7 @@ function draw(){
     });
     line(path,'#829a88',2);
     for(const p of path)circle(p,5,green);
-    const n=ramp(27.3,29.5)*(path.length-1);
+    const n=ramp(pathStart,pathEnd)*(path.length-1);
     for(let j=0;j<n;j++)line([path[j],arc(path[j],path[j+1],Math.min(n-j,1),0)],green,5);
     tag('S',S,green,true);tag('G',G,orange,true);
   });
@@ -273,7 +280,7 @@ function draw(){
       tag(tr('A new seed for B','为 B 寻找新种子'),[W*.58,H-36],green);
     });
     layer(plan,()=>diamond(C,green));
-    if(time>=29.5)tag(tr('Verified path','已验证路径'),[.21*W,H-37],green,true);
+    if(time>=pathEnd)tag(tr('Verified path','已验证路径'),[.21*W,H-37],green,true);
   }
   const robot=get('.bio-robot');
   robot.style.opacity=plan;
@@ -292,7 +299,7 @@ function rewindClip(){
   video.pause();
   video.currentTime=0;
   clipFailed=false;
-  time=Math.min(time,30);
+  time=pathStart;
 }
 function tick(now){
   frame=0;
@@ -300,9 +307,11 @@ function tick(now){
   if(!last||now-last>=1000/40){
     if(last){
       const next=time+Math.min(100,now-last)/1000;
-      // Buffering and pauses must not consume the clip's playback window.
-      const waiting=!video.ended&&!video.error&&!clipFailed;
-      time=waiting?Math.min(next,30):next%32;
+      // Drive the green path from the media clock, including stalls and resume.
+      if(next>=pathStart&&time<pathEnd&&!video.error&&!clipFailed){
+        const progress=video.duration?video.currentTime/video.duration:0;
+        time=video.ended?pathEnd:pathStart+Math.min(progress,.99999)*(pathEnd-pathStart);
+      }else time=next%32;
     }
     last=now;draw();
   }
@@ -327,7 +336,7 @@ sheet.decode().then(()=>{
   ready=true;draw();document.fonts.ready.then(draw);
   new IntersectionObserver(([entry])=>{
     const inView=entry.isIntersecting&&entry.intersectionRatio>=.32;
-    if(visible&&!inView&&time>=27.6)rewindClip();
+    if(visible&&!inView&&time>=pathStart)rewindClip();
     visible=inView;
     sync();
   },{threshold:[0,.32]}).observe(canvas);
