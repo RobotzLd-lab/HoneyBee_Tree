@@ -1,10 +1,11 @@
-// Fig. 1 artwork, Fig. 2C–D sequence. All motion uses the same clock.
+// Fig. 1 artwork, Fig. 2C–D sequence. Hold the verified path until the hardware clip finishes.
 const root=document.querySelector('#inspiration');
 const get=s=>root.querySelector(s);
 const canvas=get('canvas'), ctx=canvas.getContext('2d');
 const sheet=new Image();
 sheet.src=new URL('../assets/foraging/foraging-purple.png',import.meta.url);
 const video=get('video'), toggle=get('.bio-toggle'), tooltip=get('.bio-tip');
+let clipFailed=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const mobile=matchMedia('(max-width:760px)');
 const en=[
@@ -276,16 +277,33 @@ function draw(){
   }
   const robot=get('.bio-robot');
   robot.style.opacity=plan;
-  if(plan>0&&time<30&&!paused&&visible&&!document.hidden){
-    if(video.paused&&!video.error)video.play().catch(()=>{});
-  }else if(!video.paused) video.pause();
+  if(plan<1){
+    if(!video.paused)video.pause();
+    if(video.currentTime>0)video.currentTime=0;
+    clipFailed=false;
+  }else if(!paused&&visible&&!document.hidden&&video.paused&&!video.ended&&!video.error&&!clipFailed){
+    video.play().catch(error=>{
+      if(error.name!=='AbortError')clipFailed=true;
+    });
+  }
 }
 
+function rewindClip(){
+  video.pause();
+  video.currentTime=0;
+  clipFailed=false;
+  time=Math.min(time,30);
+}
 function tick(now){
   frame=0;
   if(!visible||paused||document.hidden)return;
   if(!last||now-last>=1000/40){
-    if(last)time=(time+Math.min(100,now-last)/1000)%32;
+    if(last){
+      const next=time+Math.min(100,now-last)/1000;
+      // Buffering and pauses must not consume the clip's playback window.
+      const waiting=!video.ended&&!video.error&&!clipFailed;
+      time=waiting?Math.min(next,30):next%32;
+    }
     last=now;draw();
   }
   frame=requestAnimationFrame(tick);
@@ -308,7 +326,10 @@ copy(0);resize();sync();
 sheet.decode().then(()=>{
   ready=true;draw();document.fonts.ready.then(draw);
   new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting&&entry.intersectionRatio>=.32;sync();
+    const inView=entry.isIntersecting&&entry.intersectionRatio>=.32;
+    if(visible&&!inView&&time>=27.6)rewindClip();
+    visible=inView;
+    sync();
   },{threshold:[0,.32]}).observe(canvas);
 }).catch(()=>{
   get('.bio-stage').hidden=true;
