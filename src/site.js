@@ -131,7 +131,7 @@ new IntersectionObserver(([entry]) => {
   } else return;
   scheduleHeroBee();
 }, {rootMargin: '-60px 0px 0px', threshold: [0, .7]}).observe(heroTitle);
-heroBee.closest('a').addEventListener('pointerenter', event => {
+heroBee.addEventListener('pointerenter', event => {
   if (event.pointerType !== 'mouse') return;
   shakeHeroBee();
   scheduleHeroBee();
