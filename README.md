@@ -72,6 +72,8 @@ The benchmark covers **three obstacle geometries** in **4, 8, 16 and 32 dimensio
 
 <a href="figures/readme/simulation.png"><img src="figures/readme/simulation.png" width="920" alt="Simulation success rates and best solution costs over time for the 12 benchmark conditions."></a>
 
+For 16D Dividing Walls, the plots and statistics use the first 0.80 s of each 1.50 s run.
+
 <details>
 <summary>First-solution times for all 12 conditions (s)</summary>
 

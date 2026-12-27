@@ -72,6 +72,8 @@
 
 <a href="figures/readme/simulation.png"><img src="figures/readme/simulation.png" width="920" alt="12 组仿真条件下随时间变化的规划成功率和最优路径代价。"></a>
 
+16 维分隔墙场景的曲线和统计值取自每次 1.50 秒试验的前 0.80 秒。
+
 <details>
 <summary>查看全部 12 组条件的首解时间（秒）</summary>
 
