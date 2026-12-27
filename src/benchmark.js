@@ -18,7 +18,7 @@ const labels = {
     matrix: 'All 12 conditions', gainMetric: 'First-solution time reduction vs. FIT*', chooseCell: 'Select a cell to update both charts.',
     matrixNote: 'HBT* had the shortest median time to a first solution in all 12 conditions among the four planners in the primary comparison.',
     selectCase: 'Show results for',
-    scene: 'Environment', dimension: 'Dimension', runs: '100 runs per planner', budget: 'time budget',
+    scene: 'Environment', dimension: 'Dimension', runs: '100 runs per planner', budget: 'time limit',
     success: 'Planning success', cost: 'Solution cost', successAxis: 'Runs with a solution (%)', costAxis: 'Median solution cost',
     timeAxis: 'Computation time (s, log scale)', all: 'All 8', pair: 'Head to head', compare: 'Shown planners',
     baseline: 'Compare with', first: 'Time to first solution', firstShort: 'First solution',
