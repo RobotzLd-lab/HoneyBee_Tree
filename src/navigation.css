@@ -35,7 +35,7 @@
 .nav-code svg{width:20px;height:20px}
 }
 @media(max-width:510px){
-.topbar .brand{font-size:18px}
+.brand.bee-wordmark{font-size:18px}
 .topbar .topbar-inner{gap:4px}
 .topbar .header-actions{gap:4px}
 .topbar .nav-paper{padding-inline:8px}
@@ -43,7 +43,7 @@
 @media(max-width:425px){.topbar .nav-code span{display:none}.topbar .nav-code{min-width:28px}}
 
 @media(max-width:390px){
-  .topbar .brand{font-size:clamp(13px,4vw,16px)}
+  .brand.bee-wordmark{font-size:clamp(13px,4vw,16px)}
 }
 @media(max-width:350px){
   .topbar .nav-paper{padding-inline:5px;font-size:12px}
