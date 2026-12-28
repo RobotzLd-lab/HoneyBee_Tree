@@ -166,9 +166,11 @@ function draw(){
       line([[x,y],end],'#92ab9b');circle(end,4,'#7e9b89');
     });
     line(path,'#829a88',2);
-    for(const p of path)circle(p,5,green);
+    const connected=time>=pathEnd;
+    const pathColor=connected?purple:green;
+    for(const p of path)circle(p,5,pathColor);
     const n=ramp(pathStart,pathEnd)*(path.length-1);
-    for(let j=0;j<n;j++)line([path[j],arc(path[j],path[j+1],Math.min(n-j,1),0)],green,5);
+    for(let j=0;j<n;j++)line([path[j],arc(path[j],path[j+1],Math.min(n-j,1),0)],pathColor,connected?6:5);
     tag('S',S,green,true);tag('G',G,orange,true);
   });
   tooltip.hidden=true;
