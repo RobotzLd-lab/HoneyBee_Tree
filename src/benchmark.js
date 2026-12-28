@@ -114,8 +114,8 @@ export function initBenchmark() {
   const language = () => window.siteLang === 'zh' ? 'zh' : 'en';
   const copy = () => labels[language()];
   const key = () => state.scene + state.dim;
-  const button = (action, value, active, title) =>
-    `<button type="button" data-bm-action="${action}" data-bm-value="${value}" aria-pressed="${active}">${title}</button>`;
+  const button = (action, value, active, title, currentDim = false) =>
+    `<button type="button" data-bm-action="${action}" data-bm-value="${value}" aria-pressed="${active}"${currentDim ? ' data-current-dim' : ''}>${title}</button>`;
   const activeIndices = () => state.mode === 'all' ? plannerIndices : [0, state.baseline];
   function render() {
     const focus = section.contains(document.activeElement) ? document.activeElement : null;
@@ -144,7 +144,7 @@ export function initBenchmark() {
             <button type="button" class="bm-select-scene" data-bm-action="scene" data-bm-value="${code}" aria-pressed="${state.scene===code}" aria-label="${sceneNames[lang][code]}"></button>
             <img src="${asset(code+'.png')}" width="76" height="76" alt="">
             <div><strong>${sceneNames[lang][code]}</strong>
-              <div class="bm-keys">${[4,8,16,32].map(d => button('case',code+d,key()===code+d,d+'D')).join('')}</div>
+              <div class="bm-keys">${[4,8,16,32].map(d => button('case',code+d,key()===code+d,d+'D',d===state.dim)).join('')}</div>
             </div>
           </div>`).join('')}
       </div>
