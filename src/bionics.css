@@ -89,7 +89,24 @@
 #hardware .hw-head,#recordings .rc-head{position:relative}
 #hardware .hw-head::before,#recordings .rc-head::before{content:"";display:block;position:absolute;top:-19px;left:0;width:31px;height:13px;background:linear-gradient(90deg,#b98935 33%,#d7b66d 33% 68%,#b4b99b 68%);clip-path:polygon(0 50%,10% 3%,28% 3%,37% 50%,28% 97%,10% 97%,0 50%,36% 50%,45% 3%,62% 3%,72% 50%,62% 97%,45% 97%,36% 50%,71% 50%,80% 3%,92% 3%,100% 50%,92% 97%,80% 97%,71% 50%)}
 .resources{background:#edeedc}.resources-grid{background:#fafaf2;border-color:#c8cab7}
-.identity-link{font-size:13px;text-underline-offset:3px}
+.site-footer .wrap > a:last-child { white-space: nowrap; }
+.footer-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 20px;
+  color: #f4f3ef;
+}
+.footer-title .brand::after { content: ":"; margin-left: 1px; }
+.footer-title strong { font-size: 15px; line-height: 1.45; text-wrap: balance; }
+@media (max-width: 900px) {
+  .site-footer .wrap { align-items: baseline; }
+  .footer-title { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 540px) {
+  .site-footer .wrap { flex-wrap: wrap; padding-block: 20px; }
+  .footer-title { padding-block: 0; }
+}
 @media(max-width:980px){.film-identity{display:flex}.film-identity>span{margin-top:0}.topbar-inner{gap:12px}#site-nav{gap:15px;margin-right:5px}}
 @media(max-width:760px){.hero{background-size:auto 345px}.hero-grid{padding-top:29px;gap:0}.hero h1{font-size:min(11vw,76px);margin-bottom:11px}.hero-title-long{font-size:clamp(20px,4vw,25px);max-width:26em}
   .hero-flight{display:none}#site-nav a[aria-current]::before{display:none}
@@ -98,7 +115,7 @@
   .hero-stats{padding:13px 0 17px}.hero-stats strong{font-size:24px}.film-identity{display:block}.film-identity strong{font-size:14px}.film-identity>span{font-size:12px}
   .film-playback{gap:6px}#hardware-link{font-size:12px}.film-time{display:none}
 }
-@media(max-width:390px){.hero-kicker{font-size:10px}.hero-resources>a,.hero-resources>button{padding:6px 9px}.hero-stats>div>span{font-size:12px}.identity-link{font-size:12px}}
+@media(max-width:390px){.hero-kicker{font-size:10px}.hero-resources>a,.hero-resources>button{padding:6px 9px}.hero-stats>div>span{font-size:12px}}
 @media(max-width:580px){.film-caption{grid-template-columns:1fr;row-gap:4px}.film-identity,.film-playback{grid-column:1}}
 
 .film[data-platform="agilex_dual_arm"] .film-short{white-space:normal;max-width:calc(100% - 16px);line-height:1.15;text-align:left;letter-spacing:0}
