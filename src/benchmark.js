@@ -1,4 +1,4 @@
-import benchmarks from '../assets/benchmark/series.js?v=full3';
+import benchmarks from '../assets/benchmark/series.js?v=dw16-080';
 
 const asset = (name) => new URL('../assets/benchmark/' + name, import.meta.url).href;
 const planners = [
@@ -114,8 +114,8 @@ export function initBenchmark() {
   const language = () => window.siteLang === 'zh' ? 'zh' : 'en';
   const copy = () => labels[language()];
   const key = () => state.scene + state.dim;
-  const button = (action, value, active, title) =>
-    `<button type="button" data-bm-action="${action}" data-bm-value="${value}" aria-pressed="${active}">${title}</button>`;
+  const button = (action, value, active, title, currentDim = false) =>
+    `<button type="button" data-bm-action="${action}" data-bm-value="${value}" aria-pressed="${active}"${currentDim ? ' data-current-dim' : ''}>${title}</button>`;
   const activeIndices = () => state.mode === 'all' ? plannerIndices : [0, state.baseline];
   function render() {
     const focus = section.contains(document.activeElement) ? document.activeElement : null;
@@ -141,9 +141,10 @@ export function initBenchmark() {
       <div class="bm-cards">
         ${['WG','DW','RR'].map(code => `
           <div class="bm-card ${state.scene===code?'active':''}" role="group" aria-label="${sceneNames[lang][code]}">
+            <button type="button" class="bm-select-scene" data-bm-action="scene" data-bm-value="${code}" aria-pressed="${state.scene===code}" aria-label="${sceneNames[lang][code]}"></button>
             <img src="${asset(code+'.png')}" width="76" height="76" alt="">
             <div><strong>${sceneNames[lang][code]}</strong>
-              <div class="bm-keys">${[4,8,16,32].map(d => button('case',code+d,key()===code+d,d+'D')).join('')}</div>
+              <div class="bm-keys">${[4,8,16,32].map(d => button('case',code+d,key()===code+d,d+'D',d===state.dim)).join('')}</div>
             </div>
           </div>`).join('')}
       </div>
@@ -259,7 +260,7 @@ export function initBenchmark() {
     const width = Math.max(230, Math.round(plot.getBoundingClientRect().width) || 580);
     const narrow = width < 460;
     const height = success ? 184 : 220;
-    const left = narrow ? 34 : 43;
+    const left = narrow ? 57 : 63;
     const right = width - 14;
     const top = 10;
     const bottom = height - (success ? 9 : 46);
@@ -299,8 +300,16 @@ export function initBenchmark() {
       return `<g data-trace="${i}" class="${activeIndices().includes(i) ? "" : "is-filtered"}"><title>${planners[i][0]}</title><path d="${d}" fill="none" stroke="${planners[i][1]}" stroke-width="${i ? 1.85 : 3.2}" opacity="${i ? .87 : 1}" stroke-linejoin="round"/>${marker}</g>`;
     }).join('');
     const axis = success ? t.successAxis : t.costAxis;
-    plot.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${sceneNames[language()][state.scene]} ${state.dim}D — ${axis}">
+    const zh = language() === 'zh';
+    const better = success ? (zh ? '越高越好' : 'Higher is better') : (zh ? '越低越好' : 'Lower is better');
+    const arrowY = success ? top + 10 : bottom - 10;
+    const labelY = arrowY + (success ? 39 : -39);
+    plot.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${sceneNames[language()][state.scene]} ${state.dim}D — ${axis}, ${better}">
       <text class="bm-axis-title" x="${left}" y="15">${axis}</text>
+      <g class="bm-direction" aria-hidden="true" fill="#157456">
+        <path transform="translate(10 ${arrowY}) rotate(${success ? 0 : 180})" d="M0 7V-7M-6 -1L0 -7L6 -1" stroke="#157456" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <text transform="translate(10 ${labelY}) rotate(${zh ? 0 : -90})" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" style="${zh ? 'writing-mode:vertical-rl' : ''}">${zh ? '更优' : 'Better'}</text>
+      </g>
       <g class="bm-grid">${xLabels}${yLabels}</g>
       <g class="bm-lines ${animate?'bm-traces':''}">${paths}</g><line class="bm-cursor" y1="${top}" y2="${bottom}"/>
       <text class="bm-axis-title" x="${(left+right)/2}" y="${height-3}" text-anchor="middle">${t.timeAxis}</text></svg>`;

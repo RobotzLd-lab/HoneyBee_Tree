@@ -337,15 +337,24 @@ html[lang^=zh] #benchmark.bm-eight .bm-scenes:before{content:"实验场景"}
 @media(min-width:1101px){#benchmark.bm-eight .bm-legend span{font-size:14px}#benchmark.bm-eight .live-data th,#benchmark.bm-eight .live-data td{padding-block:11px;font-size:14px}}
 
 #benchmark .bm-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
-#benchmark .bm-card{display:flex;align-items:center;gap:clamp(10px,1.3vw,20px);background:#fffef9;padding:clamp(10px,1.2vw,18px);border:1px solid #ccd0c4;border-radius:12px;color:#24342b}
+#benchmark .bm-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:clamp(10px,1.3vw,20px);background:#fffef9;padding:clamp(10px,1.2vw,18px);border:1px solid #ccd0c4;border-radius:12px;color:#24342b}
+#benchmark .bm-select-scene{position:absolute;inset:0;z-index:1;padding:0;border-radius:inherit}
+#benchmark .bm-select-scene:focus-visible{outline:2px solid #996812;outline-offset:2px}
+#benchmark .bm-card:not(.active):hover{border-color:#ba8224;background:#fffaec}
 #benchmark .bm-card.active{background:#fff7df;border-color:#ba8224}
 #benchmark .bm-card img{width:clamp(48px,5vw,76px);height:auto;opacity:.78;mix-blend-mode:multiply}
 #benchmark .bm-card>div{flex:1}
 #benchmark .bm-card strong{display:block;font:600 18px var(--sans);letter-spacing:-.03em}
 #benchmark .bm-card.active strong:after{content:'✓';float:right;color:#997021}
 #benchmark .bm-keys{display:flex;gap:6px;margin-top:12px}
-#benchmark .bm-keys button{border-radius:6px;flex:1;background:#eeefe8;min-height:32px;font:600 14px var(--sans);padding:0}
+#benchmark .bm-keys button{position:relative;z-index:2;border-radius:6px;flex:1;background:#eeefe8;min-height:32px;font:600 14px var(--sans);padding:0}
 #benchmark .bm-keys button:hover{background:#efd595}
+@media (hover:hover){
+  #benchmark .bm-select-scene[aria-pressed=false]:hover ~ div .bm-keys [data-current-dim]{
+    background:#efd595;
+    box-shadow:inset 0 0 0 1px #ba8224;
+  }
+}
 #benchmark .bm-keys button[aria-pressed=true]{background:#293e33;color:white}
 #benchmark.bm-eight .live-data thead th{white-space:normal}
 #benchmark.bm-eight .live-data :is(td,th){padding-inline:4px}

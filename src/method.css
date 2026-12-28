@@ -1,7 +1,7 @@
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2")}
-@font-face{font-family:"Method Plex Mono";font-weight:400;font-display:swap;src:url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Method Plex Mono";font-weight:600;font-display:swap;src:url("../assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"TeX Gyre Termes";font-weight:400;font-display:swap;src:url("../assets/fonts/texgyretermes-regular.otf") format("opentype")}
+@font-face{font-family:"TeX Gyre Termes";font-weight:700;font-display:swap;src:url("../assets/fonts/texgyretermes-bold.otf") format("opentype")}
 ﻿#method .bma{
   --ma-ink:#25281f;--ma-muted:#52594c;--ma-amber:#d39627;--ma-gold:#845c16;
   --ma-rule:#cbcbbd;--ma-paper:#fbfbf5;
@@ -121,7 +121,7 @@
 .bma .bma-switch button[aria-pressed=true]{background:#30392c;color:white}
 .bma .bma-codebook{overflow:visible;max-height:none;padding:8px 10px}
 .bma .bma-listing+.bma-listing{margin:0;padding:0;border:0}
-.bma .bma-code li:hover,.bma .bma-code li:focus-visible{background:#f5e6bd;outline:1px solid #b98c40}
+.bma .bma-code li[data-line]:hover,.bma .bma-code li[data-line]:focus-visible{background:#f5e6bd;outline:1px solid #b98c40}
 .bma .bma-code li{cursor:pointer;padding:1px 2px;grid-template-columns:1.4rem minmax(0,1fr)}
 .bma .bma-code code,.bma .bma-lineno{font-size:clamp(14px,.94vw,18px);line-height:1.32}
 .bma .bma-io div{font-size:.94rem;line-height:1.3}
@@ -147,8 +147,11 @@
 .bma .bma-codebook{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 10px;scrollbar-gutter:auto}
 .bma .bma-listing{grid-area:1/1;min-width:0}
 .bma .bma-listing[hidden]{display:block;visibility:hidden;pointer-events:none}
-.bma .bma-code code,.bma .bma-lineno{font:400 14px/1.4 "Method Plex Mono","Segoe UI Symbol","Microsoft YaHei",monospace}
-.bma .bma-code b{font-weight:600}
+.bma .bma-listing{--algorithm-font:"TeX Gyre Termes","Times New Roman","Cambria Math","Segoe UI Symbol","Microsoft YaHei",serif}
+.bma .bma-algo-title,.bma .bma-algo-title strong,.bma .bma-io div{font-family:var(--algorithm-font)}
+.bma .bma-algo-title strong{font-weight:400}
+.bma .bma-code code,.bma .bma-lineno{font:400 14px/1.4 var(--algorithm-font)}
+.bma .bma-code b,.bma .bma-algo-title{font-weight:700}
 .bma .bma-code code{margin-inline-start:calc(var(--depth) * 6px)}
 .bma .bma-io div{font-size:14px}
 @media(min-width:1160px){
@@ -173,4 +176,9 @@
  .bma .bma-chart{padding:6px 2px}
  .bma .bma-code code,.bma .bma-lineno{font-size:13px}
  .bma .bma-collapse{font-size:12px}
+}
+
+.bma .bma-code li.bma-phase {
+  display:block; cursor:default; padding:4px 0 2px;
+  font:700 14px/1.3 var(--algorithm-font); color:#293326;
 }

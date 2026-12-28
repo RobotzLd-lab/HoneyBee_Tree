@@ -54,6 +54,8 @@ function copy(i){
   p[0].textContent=lines[i][1];p[1].textContent=lines[i][2];
   canvas.setAttribute('aria-label',lines[i][0]);
   stage=i;
+  // Buffer during the scout flight, before the path and hardware start.
+  if(i===4)video.preload='auto';
 }
 function resize(){
   [W,H,r]=mobile.matches?[760,520,76]:[1200,420,85];
@@ -279,7 +281,10 @@ function draw(){
     if(time>=pathEnd)tag(tr('Verified path','已验证路径'),[.21*W,H-37],green,true);
   }
   const robot=get('.bio-robot');
-  robot.style.opacity=plan;
+  // Reveal moving frames only. The map transition used to expose a paused poster.
+  robot.style.opacity=video.error||clipFailed||reduced.matches
+    ? plan
+    : plan<1 ? 0 : Math.min(1,video.currentTime/0.4);
   if(plan<1){
     if(!video.paused)video.pause();
     if(video.currentTime>0)video.currentTime=0;
