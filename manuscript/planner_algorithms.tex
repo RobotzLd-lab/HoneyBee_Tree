@@ -34,7 +34,7 @@
 \ABCrow{1}{0}{$(\mathcal G,\sigma_{\mathrm{best}},m)\gets\ABCfn{InitQuery}(\mathcal Q,\Theta)$}{$c(\varnothing)=\infty$}
 \multicolumn{3}{@{}l}{\bfseries \ABClang{阶段一：自适应对称搜索}{Phase I: Adaptive Symmetric Search}}\tabularnewline
 \ABCrow{2}{0}{$T_C\gets\ABCfn{SymmetricSearchTimeLimit}(\Theta)$}{$0<T_C<T$}
-\ABCrow{3}{0}{$(\pi,\mathcal T_s,\mathcal T_g)\gets\ABCfn{AdaptiveSymmetricSearch}(\mathcal Q,T_C,P)$}{\ABCEquation{eq:range}}
+\ABCrow{3}{0}{$(\pi,\mathcal T_s,\mathcal T_g)\gets\ABCfn{SymmetricSearch}(\mathcal Q,T_C,P)$}{\ABCEquation{eq:range}}
 \ABCrow{4}{0}{\ABCkw{若}{if} $\pi\ne\varnothing$, \quad $\sigma_{\mathrm{best}}\gets\ABCfn{ImportVerifiedPath}(\mathcal G,\pi)$}{\ABClang{已验证路径}{verified path}}
 \ABCrow{5}{0}{\ABCkw{否则}{else} \quad $\ABCfn{ReuseBranches}(\mathcal G,\mathcal T_s,\mathcal T_g)$}{\ABClang{保留祖先链}{retain ancestors}}
 \ABCrow{6}{0}{$\mathcal S\gets\ABCfn{InitSampler}(\mathcal Q,\Theta,\sigma_{\mathrm{best}})$}{}

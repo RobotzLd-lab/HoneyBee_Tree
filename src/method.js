@@ -20,7 +20,7 @@ const algorithms = {
   1:{fn:'HBT*', io:[['query 𝒬, settings Θ, stop P','查询 𝒬、配置 Θ、终止条件 P'],['lowest-cost verified σ★, or ∅','已验证的最低代价路径 σ★，或 ∅']],rows:[
     [0,'(G, σ★, m) ← InitQuery(𝒬, Θ)'],
     [0,'T꜀ ← SymmetricSearchTimeLimit(Θ)'],
-    [0,'(π, Tₛ, Tɢ) ← AdaptiveSymmetricSearch(𝒬, T꜀, P)'],
+    [0,'(π, Tₛ, Tɢ) ← SymmetricSearch(𝒬, T꜀, P)'],
     [0,'if π ≠ ∅, σ★ ← ImportVerifiedPath(G, π)'],
     [0,'else ReuseBranches(G, Tₛ, Tɢ)'],
     [0,'S ← InitSampler(𝒬, Θ, σ★)'],
@@ -98,7 +98,7 @@ export function initMethod(){
     '<div class="bma-layout"><section class="bma-flow" data-expanded="true" aria-labelledby="bma-flow-title"><header class="bma-flowhead"><h3 id="bma-flow-title"></h3><span class="bma-node-help"></span><button type="button" class="bma-collapse" aria-expanded="true" aria-controls="bma-chart"></button></header>'+
     '<div class="bma-chart" id="bma-chart"></div></section>'+
     '<div class="bma-detail"><section id="bee-method-player" class="bma-player" tabindex="-1" aria-label="HBT*"></section>'+
-    '<section class="bma-algorithm" aria-labelledby="bma-alg-title"><div class="bma-alghead"><h3 id="bma-alg-title"></h3><a class="bma-sheet" href="./manuscript/algorithms-review.pdf?v=en-alg3" target="_blank" rel="noopener"></a></div>'+
+    '<section class="bma-algorithm" aria-labelledby="bma-alg-title"><div class="bma-alghead"><h3 id="bma-alg-title"></h3><a class="bma-sheet" href="./manuscript/algorithms-review.pdf?v=9994e80fb29d" target="_blank" rel="noopener"></a></div>'+
     '<div class="bma-switch"></div><div class="bma-codebook" tabindex="0" role="region" aria-labelledby="bma-alg-title"></div></section></div></div></div>';
   const $=selector=>root.querySelector(selector), graph=$('.bma-chart'), panel=$('.bma-flow'), player=$('#bee-method-player');
   const collapse=$('.bma-collapse'), book=$('.bma-codebook');

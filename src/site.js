@@ -208,7 +208,7 @@ document.querySelector('#copy-citation').addEventListener('click',async () => {
 
 const hardwareReady = import('./hardware.js?v=larger-outcomes').then(module => module.initHardware());
 await Promise.all([
-  Promise.all([import('./method.js?v=search-demo3'),import('./film-player.js?v=search-demo3')]).then(([module,film])=>{
+  Promise.all([import('./method.js?v=6623e7036284'),import('./film-player.js?v=search-demo3')]).then(([module,film])=>{
     module.initMethod();
     film.createFilmPlayer(document.getElementById('bee-method-player'),{method:true});
   }),
