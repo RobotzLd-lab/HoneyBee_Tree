@@ -6,7 +6,8 @@
 .cf-picker:after{content:"";width:8px;height:8px;flex:none;border:solid #677261;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .cf-picker:hover{color:#866017}
 .cf-steps{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:500 16px var(--sans)}
-.cf-picker:focus-within,.cf-controls button:focus-visible{outline:2px solid #996a16;outline-offset:2px}
+.cf-picker:has(.cf-steps:focus-visible) span{text-decoration:underline;text-decoration-color:#677261;text-underline-offset:.16em}
+.cf-controls button:focus-visible{outline:2px solid #996a16;outline-offset:2px}
 .cf-screen{position:relative;overflow:hidden;border:1px solid #d3d7c8;border-radius:5px;background:white}
 .cf-frame{display:block;width:100%;height:auto;cursor:pointer}
 .cf-error{position:absolute;inset:auto 6% 10%;background:#282c22e8;color:white;padding:8px}
