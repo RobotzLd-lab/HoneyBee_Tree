@@ -157,6 +157,7 @@
 @media(min-width:1160px){
  .bma .bma-layout{grid-template-columns:30fr 39fr 31fr}
  .bma .bma-chart{scrollbar-gutter:auto;container:architecture / size}
+ .bma .bma-map{max-height:100%}
  .bma .bma-code code,.bma .bma-lineno{font-size:clamp(12px,.97vw,13.5px)}
 }
 /* Use spare vertical space only when the actual chart is tall enough. */
