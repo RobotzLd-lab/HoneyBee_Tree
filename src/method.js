@@ -1,5 +1,5 @@
-import {phaseStart} from './colony-film.js?v=method-inter1';
-import {architecture} from './method-architecture.js?v=search-v2';
+import {phaseStart} from './colony-film.js?v=search-demo3';
+import {architecture} from './method-architecture.js?v=search-demo3';
 
 const labels = {
   en:{
@@ -47,12 +47,12 @@ const algorithms = {
 };
 const stageHighlights=[
   [1,[[1,2,3],[4],[5]]],
-  [1,[[6,7,18,19],[8,9,10,11,12,13],[14,15]]],
+  [1,[[6,7,8,9,18,19],[10,11,12,13,16,17],[14,15]]],
   [2,[[1],[1],[1,2]]],
   [2,[[12,15],[3],[4,5]]],
   [2,[[2,6],[7,8],[9]]],
   [2,[[13,14,15],[17,19],[17,18,20,21]]],
-  [3,[[1,4,8,9],[11,13,14,15],[18,19]]]
+  [3,[[7,8,9,11,13,14],[15,18,19],[18,19]]]
 ];
 
 const escapeCode=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');

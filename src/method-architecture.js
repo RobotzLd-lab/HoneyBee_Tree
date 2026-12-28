@@ -1,11 +1,11 @@
-import {connectionOutcomes} from './colony-film.js?v=method-inter1';
+import {connectionOutcomes} from './colony-film.js?v=search-demo3';
 
 const captions = [
   ["Initialize graph", "初始化搜索图"],
   ["Adaptive Symmetric Search", "自适应对称搜索"],
   ["verified path", "已验证路径"],
   ["timeout", "超时"],
-  ["Set incumbent", "设为当前最优解"],
+  ["Save best path", "设为当前最优解"],
   ["Use the verified path", "导入已验证路径"],
   ["Reuse branches", "复用树分支"],
   ["Retain ancestor chains", "保留祖先链"],

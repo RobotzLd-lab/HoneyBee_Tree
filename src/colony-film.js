@@ -19,20 +19,34 @@ export function filmPhase(stage,time){
 
 const ZH = {
   header: '蜂群如何分配下一批样本', mark: '二维机制示意', map: '随机矩形场景', legend: ['基础样本','雇佣蜂','观察蜂','侦察蜂'],
-  steps: ['限时双向连接','建立采样区域 A、B','结算成熟反馈','比较两个中心','替换停滞区域','分配下一批槽位','按槽填批并入图'],
-  roles: ['双向连接','选择区域中心','批次边界','雇佣蜂','侦察蜂','观察蜂','区域采样器'],
-  small: ['成功或未连通后的处理','从首批样本到第二批中心','按生命周期记账','等额试探','停滞替换','按质量招募','批量接纳'],
+  steps: ['自适应对称搜索','自适应非对称搜索','结算延迟反馈','比较中心 A 与 A′','用 B′ 替换停滞区域 B','分配采样槽位','整批入图并重启搜索'],
+  roles: ['阶段 I','阶段 II','延迟评价','雇佣蜂','侦察蜂','观察蜂','样本接纳'],
+  small: ['两棵树能否连通？','从首批样本到区域中心','哪些样本可以计分？','等额试探','从档案中选择新中心','下一批采样计划','批次概况'],
   body: [
-    ['在预算内，从起点和目标各扩展一棵树，尝试连通两端。','连接成功时，将已验证路径作为当前解交给图搜索。后续继续寻找代价更低的路径。','超时未连通时，从两棵树复用空间上有间隔的分支。每个保留节点的祖先链完整，供后续搜索使用。'],
-    ['第一批全部用于基础采样。方点是接纳的样本，此时还没有局部采样圈。','前向搜索验证从起点到样本的连接。一条边受阻后，将它已验证可达的源点存入种子档案。','进入第二批。可达候选先按来源批次由新到旧，再按反向估计排序。示例选中 A，并从种子档案选出 B。'],
-    ['区域开始采样后，图搜索为这些样本记录反馈。后续批次边界结算已获前向机会的样本。','累计成熟反馈，更新区域质量。','尚未获前向机会的样本继续等待。'],
-    ['回看已接纳的试探点，旧中心和候选中心各两个。','两侧均已结算，可以比较平均收益。','候选收益更高，分离检查通过后迁移中心。'],
-    ['区域 B 的停滞计数达到阈值。','从档案中选取有效且充分分离的种子。','在新位置启用区域 B；旧图节点仍留在原处。'],
-    ['为基础覆盖保留预算，再安排等额试探槽。','按质量和剩余容量将槽位分给区域。','计划已确定，空间中的新样本尚未生成。'],
-    ['本批有效样本在图中同时出现。','颜色记录实际来源，未满的批次暂不入图。','整批接纳后入图，继续验证新连接。']
+    ['在限定时间内，从起点 S 和目标 G 分别扩展搜索树，遇阻时调整步长，尝试连接两棵树。',
+     '连接成功。将验证通过的路径存为当前最优路径，后续搜索继续降低路径代价。',
+     '若超时仍未连通，则从两棵树中保留间隔足够的分支及其完整祖先链，供图搜索复用。'],
+    ['接着看连接成功的情形。首批采用基础采样，方点表示已接纳的样本。反向搜索从目标出发，稀疏检查边并估计剩余代价。',
+     '前向搜索从起点逐边验证。图中受阻边的可达源点进入种子档案。若反向树依赖这条边，规划器会加密检查并修复反向树。',
+     '规划第二批样本时，从前向已验证可达的状态中选出 A，再从种子档案中选出 B，建立两个采样区域。'],
+    ['样本入图后，前向搜索记录哪些样本获得了验证机会，以及它们对可达性和路径改进的贡献。',
+     '规划新批次时，结算早先批次中已获前向验证机会的样本，按采样来源更新对应区域的质量。',
+     '尚未获得前向验证机会的样本继续等待，留到后续批次结算。'],
+    ['雇佣蜂在当前中心 A 附近提出候选中心 A′。本例为两个中心各安排两个试探样本。',
+     '两个中心各接纳两个样本，且反馈全部结算后，雇佣蜂比较两组样本的平均奖励。',
+     'A′ 的平均奖励更高，且与其他中心的间距符合要求。雇佣蜂将中心从 A 移到 A′。'],
+    ['区域 B 的停滞计数达到阈值，侦察蜂开始寻找替代中心。',
+     '侦察蜂检查档案种子是否有效、与其他中心是否相隔足够远。若没有合格种子，则保留 B。',
+     '侦察蜂选中合格种子，在 B′ 开始新的区域生命周期。图中已有的节点保留在原处。'],
+    ['本例共 20 个槽位。先预留 10 个基础采样槽位，再为两个中心各安排 2 个试探槽位。',
+     '观察蜂为剩余 6 个引导槽位逐一选择区域。区域质量越高，获选概率越大。试探和招募共用每个区域的上限。',
+     '达到上限的区域退出本轮分配。若所有区域均已满，剩余槽位用于基础采样。'],
+    ['按槽位采样。局部尝试次数达到上限后改用基础采样。只接纳有效、不重复且在当前采样域内的样本。',
+     '记录每个样本的实际来源。若中途暂停，保留槽位计划、尝试次数和已接纳样本，恢复时继续填充。',
+     '20 个样本全部接纳后，整批加入搜索图。反向搜索更新估计，前向搜索验证新连接，继续寻找代价更低的路径。']
   ],
   firstBatch:'第 1 批', secondBatch:'第 2 批', reachablePoint:'已验证可达', savedSeed:'源点入档',
-  successExample:'连接成功', timeoutExample:'另一种结果 · 超时未连通', incumbent:'当前解',
+  successExample:'连接成功', timeoutExample:'另一种结果 · 超时未连通', bestPath:'最优路径',
   usePath:'交给图搜索优化', useHints:'复用两棵树的连续分支', reuseLimit:'默认每棵树至多 64 个非根状态', continueExample:'下阶段沿成功分支演示',
   reachableCenter:'可达点建区', archiveCenter:'档案种子建区', centers:'区域中心',
   candidateLabel:'候选中心', adopted:'采纳候选，中心迁移',
@@ -42,21 +56,35 @@ const ZH = {
 };
 const EN = {
   header:'How the colony allocates a batch',mark:'2D mechanism illustration',map:'Random Rectangles',legend:['Base sample','Employed bee','Onlooker bee','Scout bee'],
-  steps:['Connect the endpoints','Establish regions A and B','Settle mature evidence','Compare two centers','Replace a stalled region','Allocate the next slots','Fill and insert the batch'],
-  roles:['Bidirectional link','Select centers','Batch boundary','Employed bee','Scout bee','Onlooker bee','Regional sampler'],
-  small:['Two connection outcomes','From samples to region centers','Lifetime-specific credit','Matched trials','Source replacement','Quality-based recruitment','Batch admission'],
-  body:[
-    ['Within the time budget, grow a tree from each endpoint and try to connect them.','On success, pass the verified path to graph search as the incumbent. Search continues for a lower-cost path.','On timeout, reuse spatially separated branches of both trees. Each retained node keeps its full chain of ancestors for later search.'],
-    ['The first batch uses base sampling throughout. Squares show accepted samples. Local regions have yet to form.','Forward search verifies connections from the start. When an edge is blocked, its verified source is saved as a seed.','In batch 2, rank reachable candidates by newest batch first, then by reverse estimate. The example picks A and takes B from the seed archive.'],
-    ['Once the regions produce samples, search records feedback. At a later batch boundary, settle samples used by forward search.','Mature feedback updates regional quality.','A sample without a forward opportunity remains pending.'],
-    ['Review two accepted trials for each center.','Both sides have settled. Compare their mean rewards.','The candidate earns a higher mean reward and passes the separation check. Move the center to the candidate.'],
-    ['Region B reaches its stagnation limit.','Select a valid, separated seed from the archive.','Restart B at the new seed. Existing graph states remain in place.'],
-    ['Reserve base coverage, then schedule matched trials.','Recruit regions by quality and remaining capacity.','The slots are assigned. New spatial samples have yet to be drawn.'],
-    ['The valid samples for this batch appear together.','Record each actual origin. Keep a partial batch pending.','All 20 samples are now in the graph. Forward search resumes to verify new connections and look for a lower-cost path.']
+  steps: ['Adaptive symmetric search','Adaptive asymmetric search','Apply delayed feedback','Compare A and A′','Replace B with B′','Allocate sampling slots','Insert the batch and restart'],
+  roles: ['Phase I','Phase II','Delayed feedback','Employed bee','Scout bee','Onlooker bee','Sample admission'],
+  small: ['Can the trees connect?','From samples to regions','Which samples count?','Matched trials','Seed selection','Next batch','Batch summary'],
+  body: [
+    ['Grow trees from S and G within a time limit. Adjust the step size when an extension is blocked and try to connect the trees.',
+     'The trees connect. Save the verified path as the best path so far. Graph search can now look for a cheaper path.',
+     'If time runs out before the trees connect, reuse well-spaced branches from both trees. Keep the full chain of ancestors for each retained state.'],
+    ['Follow the successful connection. Squares show accepted base samples in batch 1. Reverse search from G checks edges sparsely to estimate the remaining cost.',
+     'Forward search from S checks each edge. Here it saves the reachable source of a blocked edge as a seed. If the reverse tree uses that edge, repair it with denser checks.',
+     'For batch 2, choose A from states verified as reachable from S and B from the seed archive. Each becomes the center of a sampling region.'],
+    ['Forward search records which samples it considers and how they help reach new states or improve a path.',
+     'When planning a new batch, use feedback from earlier samples that forward search considered. Update the quality of the region that produced each sample.',
+     'Samples still waiting for a forward check stay pending. Their feedback can count in a later batch.'],
+    ['The employed bee proposes A′ near the current center A. Each center gets two trial slots in this example.',
+     'Once each center has two accepted samples and all four rewards are available, compare the mean rewards.',
+     'A′ earns a higher mean reward and is far enough from other centers. The employed bee moves the center from A to A′.'],
+    ['Region B reaches its stagnation limit. The scout bee looks for a replacement.',
+     'The scout checks the archive for a valid seed far enough from other centers. If none qualifies, keep B.',
+     'The selected seed becomes B′ and starts a new regional lifetime. Existing graph nodes stay in place.'],
+    ['Of the 20 slots shown here, reserve 10 for base samples and assign two trials to each of the two centers.',
+     'Onlookers assign the six remaining slots one at a time. Higher quality increases the chance of selection. Trials and recruits share a per-region cap.',
+     'Exclude regions as they reach the cap. If all regions fill up, use any remaining slots for base sampling.'],
+    ['Sample each slot, switching to base sampling at the local attempt limit. Accept only valid, distinct samples within the current sampling domain.',
+     'Record how each sample was drawn. If interrupted, save the slot plan, attempt counts and accepted samples to resume later.',
+     'Insert all 20 accepted samples together. Reverse search updates cost estimates and forward search verifies new connections to find a cheaper path.']
   ],
   firstBatch:'Batch 1', secondBatch:'Batch 2', reachablePoint:'Verified reachable', savedSeed:'Source saved as seed',
-  successExample:'Connection succeeds', timeoutExample:'Alternate outcome · timeout', incumbent:'Incumbent',
-  usePath:'Improve in graph search', useHints:'Reuse branches of both trees', reuseLimit:'Default: 64 non-root states per tree', continueExample:'Next: the successful branch',
+  successExample:'Connection succeeds', timeoutExample:'Alternate outcome · timeout', bestPath:'Best path',
+  usePath:'Improve in graph search', useHints:'Reuse branches of both trees', reuseLimit:'Up to 64 non-root states per tree', continueExample:'Next: the successful branch',
   reachableCenter:'From a reachable state', archiveCenter:'From the seed archive', centers:'Region centers',
   candidateLabel:'Candidate center', adopted:'Candidate accepted · center shifts',
   source:'Start',goal:'Goal',blocked:'Blocked',joined:'Connected',existing:'Graph state',reached:'Used',waiting:'Pending',
@@ -436,16 +464,16 @@ export function stageSummary(time,stage,lang){
   const zh=lang==='zh';
   switch(stage){
     case 0:
-      if(t>=timeoutExampleAt)return [tr.incumbent+' ∅',tr.useHints+' · '+tr.reuseLimit];
-      if(t>=connectionSuccessAt)return [tr.incumbent+' σ★',tr.usePath];
+      if(t>=timeoutExampleAt)return [tr.bestPath+' ∅',tr.useHints+' · '+tr.reuseLimit];
+      if(t>=connectionSuccessAt)return [tr.bestPath+' σ★',tr.usePath];
       return ['S ⇄ G','S → G   '+(t<1.3?'…':tr.blocked)];
     case 1:{
       const elapsed=t-connectionExtra;
       return [elapsed<16?tr.firstBatch:tr.secondBatch,tr.centers+'   '+(elapsed<17.2?'0':elapsed<20.6?'A':'A + B')];
     }
     case 2:return ['t → t + 1',tr.reached+'   '+(t>17.6?tr.settled:'…')+'   ·   '+(zh?'未使用':'Unused')+'   '+tr.stay];
-    case 3:return [t>25.3?'ν > μ':tr.small[3],t>=trialRevealAt?'μ   2 / 2     ·     ν   2 / 2':'μ   0 / 2     ·     ν   0 / 2'];
-    case 4:return ['B · '+tr.stalled,tr.seed+'   '+(t>33.3?'z ✓':'…')+'   ·   '+(t>=scoutArrival?'ℓ3 → ℓ4':'ℓ3')];
+    case 3:return [t>=28.2?'A → A′':(zh?'每个中心 2 个':'2 per center'),t>=trialRevealAt?'μ   2 / 2     ·     ν   2 / 2':'μ   0 / 2     ·     ν   0 / 2'];
+    case 4:return [t>=scoutArrival?'B → B′':'B · '+tr.stalled,tr.seed+'   '+(t>33.3?'z ✓':'…')+'   ·   '+(t>=scoutArrival?'ℓ3 → ℓ4':'ℓ3')];
     default:{
       const n=stage===6&&t>=batchRevealAt?accepted.length:0;
       const assigned=clamp((t-38.4)/7)*plan.length;

@@ -1,4 +1,4 @@
-import {FILM_STAGES,filmPhase,filmText,stageSummary,renderColonyFrame} from './colony-film.js?v=method-inter1';
+import {FILM_STAGES,filmPhase,filmText,stageSummary,renderColonyFrame} from './colony-film.js?v=search-demo3';
 
 const labels = {
   zh:{play:'播放',pause:'暂停',replay:'重播',prev:'上一阶段',next:'下一阶段',error:'影片未能载入。',open:'单独打开影片'},
@@ -51,7 +51,7 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     label(next,w.next);
     steps.setAttribute('aria-label',lang==='zh'?'选择步骤':'Choose a step');
     const tr=filmText(lang);
-    find('.cf-head h3').textContent=lang==='zh'?'交互演示':'Interactive demonstration';
+    find('.cf-head h3').textContent=lang==='zh'?'HBT* 规划演示':'HBT* walkthrough';
     find('.cf-picker span').textContent=tr.steps[stage];
     find('.cf-legend').querySelectorAll('span').forEach((el,i)=>el.textContent=tr.legend[i]);
     for(const option of steps.options){
@@ -89,7 +89,7 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     }
     if(changed){
       stage=idx;
-      find('.cf-caption strong').textContent=idx===6?(lang==='zh'?'批次概况':'Batch summary'):tr.small[idx];
+      find('.cf-caption strong').textContent=tr.small[idx];
       canvas.setAttribute('aria-label','HBT* · '+tr.steps[idx]);
       prev.disabled=idx===0;next.disabled=idx===FILM_STAGES.length-1;
       controls();
