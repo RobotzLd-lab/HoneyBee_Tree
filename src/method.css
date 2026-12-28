@@ -121,7 +121,7 @@
 .bma .bma-switch button[aria-pressed=true]{background:#30392c;color:white}
 .bma .bma-codebook{overflow:visible;max-height:none;padding:8px 10px}
 .bma .bma-listing+.bma-listing{margin:0;padding:0;border:0}
-.bma .bma-code li:hover,.bma .bma-code li:focus-visible{background:#f5e6bd;outline:1px solid #b98c40}
+.bma .bma-code li[data-line]:hover,.bma .bma-code li[data-line]:focus-visible{background:#f5e6bd;outline:1px solid #b98c40}
 .bma .bma-code li{cursor:pointer;padding:1px 2px;grid-template-columns:1.4rem minmax(0,1fr)}
 .bma .bma-code code,.bma .bma-lineno{font-size:clamp(14px,.94vw,18px);line-height:1.32}
 .bma .bma-io div{font-size:.94rem;line-height:1.3}
@@ -176,4 +176,9 @@
  .bma .bma-chart{padding:6px 2px}
  .bma .bma-code code,.bma .bma-lineno{font-size:13px}
  .bma .bma-collapse{font-size:12px}
+}
+
+.bma .bma-code li.bma-phase {
+  display:block; cursor:default; padding:4px 0 2px;
+  font:700 14px/1.3 var(--algorithm-font); color:#293326;
 }

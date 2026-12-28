@@ -2,14 +2,14 @@ import {connectionOutcomes} from './colony-film.js?v=method-inter1';
 
 const captions = [
   ["Initialize graph", "初始化搜索图"],
-  ["Optional timed bidirectional link", "可选的限时双向连接"],
+  ["Adaptive Symmetric Search", "自适应对称搜索"],
   ["verified path", "已验证路径"],
   ["timeout", "超时"],
   ["Set incumbent", "设为当前最优解"],
   ["Use the verified path", "导入已验证路径"],
   ["Reuse branches", "复用树分支"],
-  ["If enabled, keep full chains", "启用复用时保留完整祖先链"],
-  ["Search the current graph", "搜索当前图"],
+  ["Retain ancestor chains", "保留祖先链"],
+  ["Adaptive Asymmetric Search", "自适应非对称搜索"],
   ["Reverse", "反向搜索"],
   ["goal · estimate", "目标端 · 估计"],
   ["Forward", "前向搜索"],
@@ -78,7 +78,7 @@ export function architecture(language) {
   <path d="M465 199V214H212V230" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
   <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="1" aria-label="${label(8)}" id="bml-node-1" data-primary="true">
     <rect x="42" y="233" width="340" height="101" rx="5" fill="#fffef9" stroke="#9da28d" stroke-width="1.6" class="bma-node-shape" />
-    <text x="212" y="261" font-size="23" font-weight="700" text-anchor="middle" style="fill:#293326">${label(8)}</text>
+    <text x="212" y="261" font-size="21" font-weight="700" text-anchor="middle" style="fill:#293326">${label(8)}</text>
     <path d="M42 273H382M212 273V334" fill="none" stroke="#646954" stroke-width="1.8" />
     <text x="127" y="299" font-size="22" font-weight="700" text-anchor="middle" style="fill:#293326">${label(9)}</text>
   </g>
