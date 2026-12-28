@@ -141,6 +141,7 @@ export function initBenchmark() {
       <div class="bm-cards">
         ${['WG','DW','RR'].map(code => `
           <div class="bm-card ${state.scene===code?'active':''}" role="group" aria-label="${sceneNames[lang][code]}">
+            <button type="button" class="bm-select-scene" data-bm-action="scene" data-bm-value="${code}" aria-pressed="${state.scene===code}" aria-label="${sceneNames[lang][code]}"></button>
             <img src="${asset(code+'.png')}" width="76" height="76" alt="">
             <div><strong>${sceneNames[lang][code]}</strong>
               <div class="bm-keys">${[4,8,16,32].map(d => button('case',code+d,key()===code+d,d+'D')).join('')}</div>
