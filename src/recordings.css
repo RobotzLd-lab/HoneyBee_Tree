@@ -11,16 +11,17 @@
 #recordings h3 { font-size: clamp(22px,2.3vw,34px); line-height: 1.15; font-weight: 550; letter-spacing: -.05em; }
 #recordings .rc-open { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #4d5548; padding: 6px 0; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 #recordings .rc-video { display: block; width: 100%; height: auto; aspect-ratio: 60/19; background: var(--rc-background); object-fit: contain; }
-#recordings .rc-controls { display: flex; gap: 12px; align-items: center; min-height: 39px; padding: 4px 10px; background: #252c23; color: #fafaf1; }
-#recordings .rc-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 28px; padding: 3px 5px; border: 0; border-radius: 2px; background: none; color: inherit; cursor: pointer; }
-#recordings .rc-controls button:hover { background: #414b3c; }
-#recordings .rc-controls .rc-play b { font: 600 11px/1.2 var(--sans,sans-serif); }
-#recordings .rc-play span { width: 10px; height: 10px; background: #f4c375; clip-path: polygon(0 0,100% 50%,0 100%); }
-#recordings .rc-play[data-playing="true"] span { clip-path: polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%); }
-#recordings .rc-seek { flex: 1; min-width: 25px; accent-color: #dbac53; }
-#recordings .rc-clock { white-space: nowrap; font: 10px/1.2 var(--mono,monospace); font-variant-numeric: tabular-nums; }
+#recordings .rc-controls { display: flex; gap: 10px; align-items: center; min-height: 51px; border-bottom: 1px solid #cdcfca; }
+#recordings .rc-controls button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 31px; height: 31px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+#recordings .rc-controls .rc-full:hover { background: #e4e5de; }
+#recordings .rc-controls .rc-play { background: #20251f; color: white; }
+#recordings .rc-controls .rc-play:hover { background: #a1691a; }
+#recordings .rc-play span { width: 9px; height: 10px; background: currentColor; clip-path: polygon(12% 0,100% 50%,12% 100%); }
+#recordings .rc-play[data-playing="true"] span { clip-path: polygon(8% 0,32% 0,32% 100%,68% 100%,68% 0,92% 0,92% 100%,8% 100%); }
+#recordings .rc-seek { flex: 1; min-width: 30px; height: 20px; accent-color: #a1691a; cursor: pointer; }
+#recordings .rc-clock { white-space: nowrap; color: #626961; font: 500 11px/1.3 ui-monospace,monospace; font-variant-numeric: tabular-nums; }
 #recordings .rc-player:fullscreen { display: flex; flex-direction: column; justify-content: center; background: var(--rc-background); width: 100%; height: 100%; }
-#recordings .rc-player:fullscreen .rc-reel { width: min(100%, calc((100dvh - 96px) * 60 / 19)); align-self: center; }
+#recordings .rc-player:fullscreen .rc-reel { width: min(100%, calc((100dvh - 101px) * 60 / 19)); align-self: center; }
 #recordings .rc-player:fullscreen .rc-controls { flex: none; padding-inline: max(16px,env(safe-area-inset-left)); }
 /* Each 1920px recording has 16px margins and gutters between the four panels. */
 #recordings .rc-columns { --planner-panel-gap: .8333%; padding-inline: .8333%; margin-bottom: 2px; }
@@ -58,12 +59,22 @@
     grid-template-columns: minmax(0, 1fr) calc(var(--sidebar) + var(--old-gap) - var(--gap) - var(--gain));
     gap: var(--gap);
   }
-  #recordings .rc-film { margin-bottom: calc(-1 * var(--gain) * 19 / 60); }
+  #recordings .rc-film { margin-bottom: calc(-12px - var(--gain) * 19 / 60); }
   #recordings .rc-description { max-width: min(72ch, 100% - var(--gain)); }
-  #recordings .rc-catalog { padding-left: var(--gap); }
+  /* The scene heading shares the planner labels’ vertical center. */
+  #recordings .rc-layout { --scene-header: max(28px, clamp(22px, 2.3vw, 34px) * 1.15); }
+  #recordings .rc-film-head { min-height: var(--scene-header); }
+  #recordings .rc-catalog {
+    --label-height: clamp(36px, 3vw, 44px);
+    --heading-height: calc(clamp(15px, 1.2vw, 19px) * 1.3);
+    --shift: calc(var(--scene-header) + 10px + (var(--label-height) - var(--heading-height) - 3px) / 2);
+    margin-block: var(--shift) calc(-1 * var(--shift));
+    padding-left: var(--gap);
+  }
   #recordings .rc-playlist button { padding-inline: 6px; gap: 6px; }
 }
 @media(max-width:750px) {
+  #recordings .rc-wrap { padding-bottom: 46px; }
   #recordings .rc-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "choose" "playlist" "film" "costs"; gap: 12px; }
   #recordings .rc-catalog { display: contents; }
   #recordings #rc-choose { grid-area: choose; }

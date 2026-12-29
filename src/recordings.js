@@ -61,7 +61,7 @@ export function initRecordings() {
               <video class="rc-video" muted playsinline preload="metadata"></video>
             </div>
             <div class="rc-controls">
-              <button type="button" class="rc-play"><span aria-hidden="true"></span><b></b></button>
+              <button type="button" class="rc-play"><span aria-hidden="true"></span></button>
               <input class="rc-seek" type="range" min="0" max="1000" step="any" value="0">
               <span class="rc-clock"></span>
               <button type="button" class="rc-full"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m4 0h5v-5"/></svg></button>
@@ -109,7 +109,7 @@ export function initRecordings() {
     const action = t(video.paused ? "play" : "pause");
     play.setAttribute("aria-label", action);
     play.dataset.playing = String(!video.paused);
-    play.querySelector("b").textContent = action;
+    play.title = action;
     seek.setAttribute("aria-label", t("seek"));
     const fullTitle = t(document.fullscreenElement === player ? "exitFull" : "fullscreen");
     full.setAttribute("aria-label", fullTitle);
