@@ -46,6 +46,23 @@
 #recordings .rc-scene-name { font-size: 13px; font-weight: 600; line-height: 1.25; }
 #recordings .rc-duration { color: #56604f; font: 11px/1.2 var(--mono,monospace); font-variant-numeric: tabular-nums; }
 #recordings :is(button,a,video,input):focus-visible { outline: 2px solid #9a6716; outline-offset: 3px; }
+/* Reuse the column gap and spare catalog width for the four-up recording.
+   Offset its extra height in the section's bottom whitespace. */
+@media (min-width: 751px) {
+  #recordings .rc-wrap { container-type: inline-size; }
+  #recordings .rc-layout {
+    --old-gap: clamp(18px, 3vw, 44px);
+    --gap: clamp(12px, 1.3vw, 20px);
+    --sidebar: max(215px, (100cqw - var(--old-gap)) / 4);
+    --gain: min(7.25cqw, var(--sidebar) - 210px + var(--old-gap) - var(--gap));
+    grid-template-columns: minmax(0, 1fr) calc(var(--sidebar) + var(--old-gap) - var(--gap) - var(--gain));
+    gap: var(--gap);
+  }
+  #recordings .rc-film { margin-bottom: calc(-1 * var(--gain) * 19 / 60); }
+  #recordings .rc-description { max-width: min(72ch, 100% - var(--gain)); }
+  #recordings .rc-catalog { padding-left: var(--gap); }
+  #recordings .rc-playlist button { padding-inline: 6px; gap: 6px; }
+}
 @media(max-width:750px) {
   #recordings .rc-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "choose" "playlist" "film" "costs"; gap: 12px; }
   #recordings .rc-catalog { display: contents; }
