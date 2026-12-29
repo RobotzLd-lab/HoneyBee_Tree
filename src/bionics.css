@@ -159,13 +159,4 @@
   .hero h1{margin-bottom:18px}
 }
 
-.hero-authors {
-  margin: 14px auto 0;
-  font-size: clamp(15px, 1.2vw, 18px);
-  line-height: 1.6;
-  color: #485042;
-  text-wrap: balance;
-}
-.hero-authors span { white-space: nowrap; }
-.hero-authors sup { color: #915d12; font-weight: 700; line-height: 0; }
 html[lang=en] .hero-title-long { max-width: 25em; }
