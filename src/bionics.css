@@ -99,9 +99,18 @@
 }
 .footer-title .brand::after { content: ":"; margin-left: 1px; }
 .footer-title strong { letter-spacing: -.035em; line-height: 1.2; text-wrap: balance; }
-@media (max-width: 900px) {
-  .site-footer .wrap { align-items: baseline; }
+.site-footer .footer-title > :is(.brand, strong) { font-size: clamp(12px, 1.36vw, 17px); }
+@media (min-width: 768px) {
+  .footer-title strong { white-space: nowrap; }
+}
+@media (max-width: 939px) {
+  .site-footer .wrap { flex-wrap: wrap; gap: 10px; padding-block: 18px; }
+  .footer-title { padding-block: 0; }
+  .site-footer .footer-title > :is(.brand, strong) { font-size: clamp(12px, 1.55vw, 14px); }
+}
+@media (max-width: 767px) {
   .footer-title { flex-direction: column; align-items: flex-start; }
+  .site-footer .footer-title > :is(.brand, strong) { font-size: 14px; }
 }
 @media (max-width: 540px) {
   .site-footer .wrap { flex-wrap: wrap; padding-block: 20px; }
