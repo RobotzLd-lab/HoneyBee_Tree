@@ -40,11 +40,28 @@
 #hardware .hw-toggle button { padding: 9px 17px; font-size: 13px; line-height: 1.2; font-weight: 550; }
 #hardware .hw-toggle button:hover, #hardware .hw-layout button:hover { background: #e4e5de; }
 #hardware .hw-toggle button[aria-pressed="true"], #hardware .hw-layout button[aria-pressed="true"] { color: #fff; background: var(--hw-ink); }
-#hardware .hw-intro { display: grid; grid-template-columns: 1fr 1.1fr auto; align-items: end; gap: 25px; padding-block: 32px 22px; }
+#hardware .hw-intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 16px;
+  /* Keep the old heading block height with one description line. */
+  padding-block: 26px calc(41px - clamp(21px, 1.65vw, 25.5px));
+}
+#hardware .hw-intro .hw-platform-name { text-align: end; }
 #hardware .hw-platform-name, #hardware .hw-stat-planner { display: block; font-size: 11px; letter-spacing: .1em; font-weight: 650; text-transform: uppercase; color: var(--hw-muted); }
-#hardware .hw-task { margin-top: 5px; font-size: clamp(25px,2.6vw,40px); letter-spacing: -.055em; line-height: 1.05; font-weight: 540; }
-#hardware .hw-description { max-width: 48ch; color: #414940; line-height: 1.5; font-size: clamp(14px,1.1vw,17px); }
-#hardware .hw-specs { display: grid; gap: 4px; color: var(--hw-muted); font-size: 11px; line-height: 1.4; text-align: end; }
+#hardware .hw-task { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font-size: clamp(25px,2.6vw,40px); letter-spacing: -.055em; line-height: 1.05; font-weight: 540; }
+#hardware .hw-description { grid-column: 1 / -1; color: #414940; line-height: 1.5; font-size: clamp(14px,1.1vw,17px); }
+#hardware .hw-specs {
+  padding-left: 16px;
+  border-left: 1px solid var(--hw-line);
+  font-size: clamp(13px, 1.05vw, 16px);
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--hw-muted);
+  white-space: nowrap;
+}
 #hardware .hw-main { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(270px,1fr); align-items: stretch; }
 #hardware .hw-media { display: flex; flex-direction: column; min-width: 0; }
 /* Match the outer margins and gutters in the four-up footage. */
@@ -110,8 +127,7 @@
 #hardware .hw-trials { margin-top: 9px; }
 @media (max-width: 950px) {
   #hardware .hw-main { grid-template-columns: minmax(0,1.4fr) minmax(244px,1fr); }
-  #hardware .hw-intro { grid-template-columns: .85fr 1.2fr; }
-  #hardware .hw-specs { grid-column: 1/-1; display: flex; gap: 14px; text-align: start; margin-top: -10px; }
+  #hardware .hw-intro { padding-block: 40px 36.4px; }
 }
 @media (max-width: 860px) {
   #hardware .hw-main { grid-template-columns: 1fr; }
@@ -125,7 +141,9 @@
   #hardware .hw-head { gap: 18px; padding-bottom: 20px; }
   #hardware h2 { font-size: clamp(35px,8.6vw,50px); letter-spacing: -.057em; }
   #hardware .hw-intro { grid-template-columns: minmax(0,1fr); align-items: start; padding-block: 22px 18px; gap: 11px; }
-  #hardware .hw-specs { margin: 0; }
+  #hardware .hw-intro .hw-platform-name { grid-row: 1; text-align: start; }
+  #hardware .hw-task { gap: 3px; }
+  #hardware .hw-specs { width: 100%; padding-left: 0; border: 0; font-size: 12px; }
   #hardware .hw-screen[data-layout="single"] { aspect-ratio: 1.22; }
   #hardware .hw-screen[data-layout="all"] { aspect-ratio: 2.37037; }
   #hardware .hw-playback { gap: 7px; }
@@ -158,4 +176,23 @@
 #hardware .hw-plot svg { overflow: visible; }
 #hardware .hw-plot svg [id*="-cost-text_"]:has(> g[transform*="rotate(-90)"]) {
   transform: translateX(-9px) scale(1.32);
+}
+
+/* Give the four cameras more space without extending the section.
+   Subtract the added video height from the two outer paddings. */
+@media (min-width: 861px) {
+  #hardware .hw-wrap {
+    --content-width: min(var(--page-width, 1320px), 100% - clamp(40px, 10vw, 144px));
+    --growth: .05;
+    padding-block: calc(clamp(64px, 8vw, 128px) - var(--content-width) * var(--growth) / 2.37037 / 2);
+  }
+  #hardware .hw-main { grid-template-columns: 63.33333% minmax(0, 1fr); }
+  #hardware .hw-results {
+    margin-left: clamp(12px, 1.3vw, 20px);
+    padding-left: clamp(12px, 1.1vw, 17px);
+  }
+}
+@media (min-width: 951px) {
+  #hardware .hw-wrap { --growth: .06363636; }
+  #hardware .hw-main { grid-template-columns: 70% minmax(0, 1fr); }
 }

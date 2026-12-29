@@ -37,7 +37,7 @@ const words = {
   heading: ["Real-world experiments", "实机实验"],
   section: ["Hardware experiments", "实机验证"],
   platform: ["Choose a robot", "选择机器人"],
-  budget: ["planning budget", "规划时间预算"],
+  budget: ["time limit", "规划时限"],
   dim: ["configuration space", "构型空间"],
   all: ["Four-up", "四屏并排"], single: ["Single view", "单列特写"],
   play: ["Play", "播放"], pause: ["Pause", "暂停"], scrub: ["Video position", "视频进度"],
@@ -82,9 +82,12 @@ export function initHardware() {
         ${Object.entries(platforms).map(([id, p]) => `<button class="hw-robot-card" type="button" data-platform="${id}"><img loading="lazy" decoding="async" src="${asset(id, "frame-4.webp")}" alt=""><span class="hw-robot-copy"><strong>${p.name}</strong><span data-task-for="${id}"></span></span><i class="hw-selected-mark" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.3" fill="none" stroke="currentColor" stroke-width="1.7" /></svg></i></button>`).join("")}
       </div>
       <div class="hw-intro">
-        <div><span class="hw-platform-name"></span><h3 class="hw-task"></h3></div>
+        <h3 class="hw-task">
+          <span class="hw-task-name"></span>
+          <span class="hw-specs"><span class="hw-dim"></span> · <span class="hw-budget"></span></span>
+        </h3>
+        <span class="hw-platform-name"></span>
         <p class="hw-description"></p>
-        <div class="hw-specs"><span class="hw-dim"></span><span class="hw-budget"></span></div>
       </div>
       <div class="hw-main">
         <div class="hw-media">
@@ -252,10 +255,11 @@ export function initHardware() {
     setWords();
     $$("[data-task-for]").forEach(el => el.textContent = platforms[el.dataset.taskFor].title[lang()]);
     $(".hw-platform-name").textContent = p.name;
-    $(".hw-task").textContent = p.title[lang()];
+    $(".hw-task-name").textContent = p.title[lang()];
     $(".hw-description").textContent = p.description[lang()];
-    $(".hw-dim").textContent = `${p.dimension}D · ${t("dim")}`;
-    $(".hw-budget").textContent = `${p.budget.toFixed(1)} s · ${t("budget")}`;
+    $(".hw-dim").textContent = `${p.dimension}D`;
+    $(".hw-dim").title = t("dim");
+    $(".hw-budget").textContent = `${p.budget.toFixed(1)} s ${t("budget")}`;
     video.setAttribute("aria-label", `${p.name} · ${p.title[lang()]}`);
     setPressed("platform", key);
     setChart();
